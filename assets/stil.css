@@ -1,0 +1,98 @@
+@font-face{font-family:Outfit;src:url(outfit.woff2) format("woff2");font-weight:600 800;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(plus-jakarta-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --lavendel:#ebe8fc;--creme:#fffbea;--tinte:#1e2b68;--orange:#ff6b35;--lime:#d4ff2a;--weiss:#fff;
+  --tinte-leise:color-mix(in srgb,var(--tinte) 80%,white);
+  --orange-hell:color-mix(in srgb,var(--orange) 88%,white);
+  --fehler:#b3261e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--creme);color:var(--tinte);font:400 1.0625rem/1.65 "Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif}
+h1,h2{font-family:Outfit,ui-sans-serif,system-ui,sans-serif;margin:0;text-wrap:balance}
+h1{font-weight:800;line-height:1.04;letter-spacing:-.02em}
+h2{font-weight:700;line-height:1.12;letter-spacing:-.015em}
+p{margin:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--tinte);outline-offset:3px;border-radius:.4rem}
+.breite{width:100%;max-width:76rem;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+.leise{color:var(--tinte-leise)}
+
+/* Hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--lavendel);min-height:100vh;min-height:100svh;display:grid;align-items:center;padding-block:2.5rem 8rem}
+.hero-wellen{position:absolute;inset:0;width:100%;height:100%;z-index:-2;fill:none;stroke:var(--tinte);stroke-width:1.5;opacity:.2;-webkit-mask-image:radial-gradient(ellipse at 28% 50%,transparent 25%,#000 75%);mask-image:radial-gradient(ellipse at 28% 50%,transparent 25%,#000 75%)}
+.hero-raster{display:grid;gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(3.5rem,17vw,7.25rem)}
+.marke{display:table;background:var(--orange);border-radius:999px;padding:.02em .32em .12em;margin:.17em 0 0 -.08em}
+.einleitung{margin-top:1.75rem;max-width:31rem;font-size:clamp(1.125rem,1.6vw,1.3rem);line-height:1.55}
+.knoepfe{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.85rem 1.75rem;border:2px solid var(--orange);border-radius:999px;background:var(--orange);color:var(--tinte);font:700 1rem/1.2 "Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s,border-color .2s,transform .2s}
+.knopf:hover{background:var(--orange-hell);border-color:var(--orange-hell);transform:translateY(-2px)}
+.knopf:active{transform:none}
+.knopf:focus-visible{border-radius:999px}
+.knopf[disabled]{opacity:.6;cursor:progress;transform:none}
+.knopf-leise{background:transparent;border-color:var(--tinte)}
+.knopf-leise:hover{background:var(--weiss);border-color:var(--tinte)}
+
+/* Logo-Fenster: organische Form auf Kobalt, dahinter Orange und Lime */
+.fenster-platz{position:relative;order:-1;width:100%;max-width:25rem;margin-inline:auto}
+.fenster{position:relative;display:grid;place-items:center;aspect-ratio:1.3;background:var(--tinte);border-radius:42% 58% 64% 36%/48% 45% 55% 52%;animation:wabern 18s ease-in-out infinite alternate}
+.fenster img{display:block;width:96%;height:auto;margin-top:-4%}
+.klecks{position:absolute;border-radius:42% 58% 70% 30%/45% 45% 55% 55%;animation:wabern 14s ease-in-out infinite alternate-reverse}
+.klecks-orange{width:58%;aspect-ratio:1;right:-7%;top:-10%;background:var(--orange)}
+.klecks-lime{width:52%;aspect-ratio:1.1;left:-7%;bottom:-11%;background:var(--lime)}
+@keyframes wabern{to{border-radius:56% 44% 40% 60%/52% 56% 44% 48%}}
+.naht{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(2.5rem,6vw,5.5rem);fill:var(--creme)}
+
+/* Kontakt */
+.kontakt{background:var(--creme);padding-block:clamp(3rem,7vw,6rem) clamp(4rem,9vw,7.5rem)}
+.kontakt-raster{display:grid;gap:3rem}
+.kontakt h2{font-size:clamp(2.25rem,5vw,3.5rem)}
+.kontakt h2+.leise{margin-top:1rem;max-width:26rem}
+.adressen{display:grid;gap:1.5rem;margin:2.5rem 0 0}
+.adressen dt{font-weight:700}
+.adressen dd{margin:0;overflow-wrap:anywhere}
+form{display:grid;gap:1.25rem}
+.feld{display:grid;gap:.45rem}
+label{font-weight:700}
+input,textarea{width:100%;padding:.85rem 1.1rem;border:1.5px solid color-mix(in srgb,var(--tinte) 60%,white);border-radius:1.25rem;background:var(--weiss);color:var(--tinte);font:inherit}
+textarea{resize:vertical;min-height:9rem}
+input:focus,textarea:focus{outline:4px solid var(--lime);outline-offset:0;border-color:var(--tinte);border-radius:1.25rem}
+.falle{position:absolute;left:-9999px}
+.hinweis{font-size:.9375rem;color:var(--tinte-leise)}
+form .knopf{justify-self:start}
+.meldung{margin-top:1.25rem;font-weight:600}
+.meldung[data-art=fehler]{color:var(--fehler)}
+.meldung[data-art=ok]{margin:0;padding:1.75rem;border-radius:1.5rem;background:var(--weiss);font-size:1.15rem}
+
+/* Impressum, Datenschutz */
+.kopf{background:var(--lavendel)}
+.kopf-zeile{display:flex;align-items:center;justify-content:space-between;padding-block:1rem}
+.kopf-logo{display:block;background:var(--tinte);border-radius:1.25rem;padding:.3rem .9rem .6rem}
+.kopf-logo img{display:block;width:8.5rem;height:auto}
+.kopf-link{font-weight:600}
+.dokument{padding-block:clamp(3rem,7vw,5rem)}
+.dokument>*{max-width:70ch}
+.dokument h1{font-size:clamp(2.25rem,6vw,3.75rem);margin-bottom:2rem}
+.dokument h2{font-size:1.5rem;margin:2.5rem 0 .6rem}
+.dokument p+p{margin-top:1rem}
+.notiz{padding:1.25rem 1.5rem;border-radius:1.5rem;background:var(--weiss)}
+.fehlt{background:#ffd9cc;color:var(--tinte);font-weight:700;padding:0 .25em;border-radius:.3em}
+
+.fuss{margin-top:auto;background:var(--tinte);color:var(--creme);padding-block:1.75rem}
+.fuss-zeile,.fuss nav{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem}
+.fuss-zeile{justify-content:space-between;align-items:center}
+.fuss nav a{padding-block:.5rem}
+.fuss :focus-visible{outline-color:var(--lime)}
+
+@media (min-width:56rem){
+  .hero-raster{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:4rem}
+  .hero h1{font-size:clamp(4.5rem,8.2vw,7.25rem)}
+  .fenster-platz{order:0;max-width:none}
+  .kontakt-raster{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
