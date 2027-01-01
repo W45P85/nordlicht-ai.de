@@ -53,6 +53,10 @@ a:hover{text-decoration-thickness:2px}
 .adressen{display:grid;gap:1.5rem;margin:2.5rem 0 0}
 .adressen dt{font-weight:700}
 .adressen dd{margin:0;overflow-wrap:anywhere}
+.kanaele{display:flex;gap:.75rem;padding-top:.5rem}
+.kanaele a{display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--tinte);color:var(--weiss);transition:background .2s,color .2s}
+.kanaele a:hover{background:var(--orange);color:var(--tinte)}
+.kanaele a:focus-visible{border-radius:50%}
 form{display:grid;gap:1.25rem}
 .feld{display:grid;gap:.45rem}
 label{font-weight:700}
